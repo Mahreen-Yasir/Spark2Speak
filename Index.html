@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spark2Speak — Product Showcase</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Unbounded:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff;
+  --s1:#f0f4fa;
+  --s2:#e4ecf8;
+  --navy:#0a1a3a;
+  --navy2:#0f2448;
+  --navy3:#162e58;
+  --gold:#b8860b;
+  --gold2:#d4a017;
+  --gold3:#f0c030;
+  --gold-light:#fdf3d0;
+  --text:#0a1a3a;
+  --muted:#4a6090;
+  --border:#c8d8f0;
+  --border2:#a0b8e0;
+  --mono:'DM Mono',monospace;
+  --display:'Unbounded',sans-serif;
+  --tl:#4ECDC4;
+  --blue:#4a90d9;
+  --purple:#B87AE0;
+  --green:#4caf84;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:var(--mono);overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(168,192,232,.15) 1px,transparent 1px),linear-gradient(90deg,rgba(168,192,232,.15) 1px,transparent 1px);background-size:36px 36px;pointer-events:none;z-index:0;}
+.page{position:relative;z-index:1;max-width:1400px;margin:0 auto;padding:0 28px 120px;}
+
+/* HERO */
+.hero{text-align:center;padding:80px 0 60px;}
+.hero-eyebrow{font-size:10px;letter-spacing:5px;text-transform:uppercase;color:var(--muted);margin-bottom:16px;}
+.hero-title{font-family:var(--display);font-size:clamp(42px,7vw,90px);font-weight:900;letter-spacing:-3px;line-height:.95;color:var(--navy);margin-bottom:16px;}
+.hero-title em{font-style:normal;color:var(--gold);}
+.hero-sub{font-size:11px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;}
+.hero-tagline{font-size:13px;color:var(--muted);margin-top:18px;font-style:italic;max-width:440px;margin-left:auto;margin-right:auto;line-height:1.7;}
+.hero-pills{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:24px;}
+.pill{font-size:10px;padding:5px 16px;border:1.5px solid var(--gold2);border-radius:20px;color:var(--navy);background:var(--gold-light);letter-spacing:1px;}
+
+/* SECTION HEADER */
+.sec-header{text-align:center;padding:80px 0 48px;}
+.sec-tag{font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:12px;font-weight:500;}
+.sec-title{font-family:var(--display);font-size:clamp(28px,4vw,48px);font-weight:700;letter-spacing:-2px;color:var(--navy);line-height:1.1;}
+.sec-line{width:48px;height:3px;background:var(--gold3);margin:16px auto 0;border-radius:2px;}
+
+/* PROBLEM / SOLUTION ROW */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-bottom:32px;}
+@media(max-width:900px){.two-col{grid-template-columns:1fr;}}
+.feature-card{background:var(--navy);border:1px solid var(--navy3);border-radius:20px;padding:40px 32px;position:relative;overflow:hidden;transition:border-color .3s;}
+.feature-card:hover{border-color:var(--gold);}
+.feature-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold3),transparent);}
+.fc-tag{font-size:9px;letter-spacing:3px;text-transform:uppercase;margin-bottom:8px;display:block;}
+.fc-title{font-family:var(--display);font-size:22px;font-weight:700;letter-spacing:-1px;color:#fff;margin-bottom:16px;line-height:1.2;}
+.fc-desc{font-size:11px;color:#a8c0dc;letter-spacing:.5px;line-height:1.8;margin-bottom:20px;}
+.prob-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.prob-item{background:#0a1828;border-radius:8px;padding:10px 12px;border:1px solid var(--navy3);}
+.prob-icon{font-size:18px;margin-bottom:5px;}
+.prob-h{font-size:10px;font-weight:500;color:#e8f0fc;margin-bottom:3px;}
+.prob-p{font-size:9px;color:#7a9ac0;line-height:1.55;}
+
+/* ENGINE SECTION */
+.engine-outer{background:var(--navy);border:1px solid var(--navy3);border-radius:20px;padding:40px 32px;margin-bottom:32px;position:relative;overflow:hidden;}
+.engine-outer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold3),transparent);}
+.engine-outer:hover{border-color:var(--gold);}
+.engine-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;}
+@media(max-width:900px){.engine-grid{grid-template-columns:1fr;}}
+.engine-left .fc-tag{color:var(--gold3);}
+.engine-vis{display:flex;flex-direction:column;gap:12px;}
+.wave-box{background:#030810;border-radius:12px;border:1px solid #1a3060;overflow:hidden;position:relative;height:72px;}
+.wb-label{position:absolute;top:7px;left:10px;font-size:8px;letter-spacing:1.5px;color:var(--gold3);text-transform:uppercase;z-index:2;}
+.wb-dot{position:absolute;top:9px;left:6px;width:5px;height:5px;border-radius:50%;background:var(--gold3);box-shadow:0 0 6px var(--gold3);animation:lp 1.4s ease-in-out infinite;z-index:2;}
+.metrics-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.m-cell{background:#0a1828;border:1px solid var(--navy3);border-radius:10px;padding:12px 8px;text-align:center;position:relative;overflow:hidden;}
+.m-cell::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;border-radius:2px;}
+.m-val{font-size:20px;font-weight:500;line-height:1;font-family:var(--display);}
+.m-lbl{font-size:8px;color:#4a6090;text-transform:uppercase;letter-spacing:.8px;margin-top:4px;}
+.m-bar{height:3px;background:#0f2040;border-radius:99px;margin-top:7px;overflow:hidden;}
+.m-fill{height:100%;border-radius:99px;transition:width 1.5s ease;}
+
+/* ENGINE DETAIL LIST */
+.eng-list{display:flex;flex-direction:column;gap:10px;margin-top:20px;}
+.eng-item{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;background:#0a1828;border-radius:10px;border:1px solid var(--navy3);}
+.eng-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:4px;}
+.eng-body h4{font-size:11px;color:#e8f0fc;font-weight:500;margin-bottom:3px;}
+.eng-body p{font-size:10px;color:#8aaccc;line-height:1.55;}
+
+/* APP PHONES */
+.app-phones{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;margin-bottom:48px;}
+.phone-wrap{display:flex;flex-direction:column;align-items:center;gap:14px;}
+.phone-label{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);background:var(--gold-light);padding:4px 14px;border-radius:20px;border:1.5px solid var(--gold2);}
+.phone{width:206px;height:412px;background:#030810;border-radius:38px;border:6px solid var(--navy2);box-shadow:0 0 0 1.5px var(--gold),0 32px 64px rgba(0,0,0,.2);position:relative;overflow:hidden;}
+.phone-notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:72px;height:22px;background:#030810;border-radius:0 0 16px 16px;z-index:10;border:1px solid var(--navy2);border-top:none;}
+.phone-notch::before{content:'';position:absolute;top:6px;left:50%;transform:translateX(-50%);width:6px;height:6px;border-radius:50%;background:#1a2a40;}
+.phone-screen{position:absolute;inset:0;overflow:hidden;}
+.app-scr{position:absolute;inset:0;display:flex;flex-direction:column;background:#030810;}
+
+/* PHONE BAR */
+.p-bar{position:absolute;bottom:0;left:0;right:0;height:52px;background:#030810;border-top:1px solid #0f2040;display:flex;align-items:center;justify-content:space-around;padding:0 8px 8px;}
+.pbi{display:flex;flex-direction:column;align-items:center;gap:3px;opacity:.3;}
+.pbi.on{opacity:1;}
+.pbi-icon{width:16px;height:16px;border-radius:4px;border:1px solid #1a3060;}
+.pbi-lbl{font-size:6px;letter-spacing:.5px;color:#4a6090;}
+.pbi.on .pbi-lbl{color:var(--gold3);}
+.pbi.on .pbi-icon{background:#1a1200;border-color:rgba(240,192,48,.4);}
+
+/* ── SCREEN 1: HOME ── */
+.h-header{padding:30px 13px 10px;border-bottom:1px solid #0f2040;}
+.h-wordmark{font-family:var(--display);font-size:13px;font-weight:700;letter-spacing:-1px;background:linear-gradient(135deg,#f0c030,#fdf3d0,#d4a017);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.h-sub{font-size:7px;color:#6a8aaa;letter-spacing:1.5px;text-transform:uppercase;margin-top:2px;}
+.h-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:9px 13px;}
+.hs-tile{background:#0a1828;border:1px solid #1a3060;border-radius:8px;padding:7px 5px;text-align:center;}
+.hs-n{font-family:var(--display);font-size:14px;font-weight:700;background:linear-gradient(135deg,#f0c030,#fdf3d0);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hs-l{font-size:7px;color:#6a8aaa;text-transform:uppercase;letter-spacing:.5px;margin-top:2px;}
+.h-challenge{margin:0 13px 8px;border-radius:10px;background:linear-gradient(135deg,#0f2040,#162e58);border:1px solid rgba(240,192,48,.3);padding:12px;position:relative;overflow:hidden;}
+.h-challenge::after{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,#d4a017,transparent);}
+.hc-eye{font-size:7px;letter-spacing:2px;color:#f0c030;text-transform:uppercase;margin-bottom:5px;}
+.hc-q{font-size:9px;color:#fff;line-height:1.5;margin-bottom:8px;}
+.hc-btn{height:22px;background:linear-gradient(135deg,#b8860b,#d4a017);border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:8px;color:#0a1a3a;font-weight:500;letter-spacing:.5px;}
+.h-engine-mini{margin:0 13px 8px;background:#0a1828;border:1px solid #1a3060;border-radius:8px;padding:8px 10px;}
+.hem-lbl{font-size:7px;color:#6a8aaa;text-transform:uppercase;letter-spacing:.8px;margin-bottom:7px;}
+.hem-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;}
+.hem-c{background:#030810;border-radius:5px;padding:5px 3px;text-align:center;border:1px solid #0f2040;}
+.hem-v{font-size:11px;font-weight:500;line-height:1;}
+.hem-l{font-size:6px;color:#6a8aaa;margin-top:2px;}
+.hem-b{height:2px;background:#0f2040;border-radius:99px;margin-top:4px;overflow:hidden;}
+.hem-f{height:100%;border-radius:99px;}
+.h-mod{margin:0 13px 4px;}
+.hm-lbl{font-size:7px;color:#6a8aaa;text-transform:uppercase;letter-spacing:.8px;margin-bottom:5px;}
+.hm-row{display:flex;align-items:center;gap:7px;padding:5px 0;border-bottom:1px solid #0f2040;}
+.hm-row:last-child{border:none;}
+.hm-icon{width:20px;height:20px;border-radius:5px;border:1px solid rgba(240,192,48,.2);display:flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0;}
+.hm-info{flex:1;min-width:0;}
+.hm-name{font-size:9px;color:#c8d8f0;}
+.hm-pb{height:2px;background:#0f2040;border-radius:99px;margin-top:3px;overflow:hidden;}
+.hm-pf{height:100%;border-radius:99px;background:linear-gradient(90deg,#b8860b,#f0c030);}
+.hm-badge{font-size:7px;padding:2px 6px;border-radius:10px;background:rgba(240,192,48,.1);color:#f0c030;border:1px solid rgba(240,192,48,.2);}
+
+/* ── SCREEN 2: PRACTICE ── */
+.pr-header{padding:30px 13px 10px;border-bottom:1px solid #0f2040;}
+.pr-ht{font-size:12px;font-weight:500;color:#fff;}
+.pr-hs{font-size:7px;color:#6a8aaa;margin-top:2px;letter-spacing:.5px;}
+.pr-chips{padding:8px 13px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;}
+.pr-chips::-webkit-scrollbar{display:none;}
+.pr-chip{flex-shrink:0;font-size:7px;padding:4px 9px;background:#0a1828;border:1px solid rgba(240,192,48,.2);border-radius:20px;color:#8aaccc;white-space:nowrap;}
+.pr-prompt{margin:0 13px 8px;background:#0a1828;border:1px solid rgba(240,192,48,.25);border-radius:9px;padding:10px;position:relative;overflow:hidden;}
+.pr-prompt::after{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,#d4a017,transparent);}
+.pr-eye{font-size:7px;letter-spacing:1.5px;color:#f0c030;text-transform:uppercase;margin-bottom:5px;}
+.pr-q{font-size:9px;color:#fff;line-height:1.5;}
+.pr-meta{display:flex;align-items:center;justify-content:space-between;margin-top:7px;}
+.pr-lvl{font-size:7px;padding:2px 8px;border-radius:10px;background:rgba(240,192,48,.1);color:#f0c030;border:1px solid rgba(240,192,48,.2);}
+.pr-timer{width:28px;height:28px;border-radius:50%;border:1.5px solid rgba(240,192,48,.5);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:500;color:#f0c030;}
+.pr-ta{margin:0 13px 7px;height:44px;background:#030810;border:1px solid rgba(240,192,48,.2);border-radius:7px;padding:7px;display:flex;align-items:flex-start;}
+.pr-ta-ph{font-size:8px;color:#4a6888;line-height:1.5;}
+.pr-btn-row{display:flex;gap:6px;margin:0 13px 9px;}
+.pr-btn-g{flex:1;height:26px;background:transparent;border:1px solid rgba(240,192,48,.35);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:7px;color:#f0c030;}
+.pr-btn-p{flex:2;height:26px;background:linear-gradient(135deg,#b8860b,#d4a017);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:7px;color:#0a1a3a;font-weight:500;letter-spacing:.3px;}
+/* Engine scores live */
+.pr-engine{margin:0 13px 8px;background:#0a1828;border:1px solid rgba(240,192,48,.25);border-radius:9px;padding:9px;}
+.pre-head{font-size:7px;letter-spacing:1.5px;color:#f0c030;text-transform:uppercase;margin-bottom:8px;}
+.pre-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;}
+.pre-c{background:#030810;border-radius:5px;padding:5px 3px;text-align:center;border:1px solid #0f2040;}
+.pre-v{font-size:11px;font-weight:500;line-height:1;}
+.pre-l{font-size:6px;color:#6a8aaa;margin-top:2px;}
+.pre-b{height:2px;background:#0f2040;border-radius:99px;margin-top:4px;overflow:hidden;}
+.pre-f{height:100%;border-radius:99px;}
+.pr-tip{margin:0 13px 6px;background:rgba(240,192,48,.07);border:1px solid rgba(240,192,48,.15);border-radius:7px;padding:8px;}
+.prt-lbl{font-size:6px;letter-spacing:1.5px;color:#f0c030;text-transform:uppercase;margin-bottom:4px;}
+.prt-txt{font-size:8px;color:#a0b8d0;line-height:1.55;font-style:italic;}
+
+/* ── SCREEN 3: PROGRESS ── */
+.pg-header{padding:30px 13px 10px;border-bottom:1px solid #0f2040;}
+.pg-ht{font-size:12px;font-weight:500;color:#fff;}
+.pg-hs{font-size:7px;color:#6a8aaa;margin-top:2px;letter-spacing:.5px;}
+.pg-streak{margin:8px 13px;background:linear-gradient(135deg,#0f2040,#162e58);border:1px solid rgba(240,192,48,.3);border-radius:10px;padding:12px;text-align:center;position:relative;overflow:hidden;}
+.pg-streak::after{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,#d4a017,transparent);}
+.pgs-fire{font-size:24px;margin-bottom:3px;}
+.pgs-num{font-family:var(--display);font-size:26px;font-weight:900;background:linear-gradient(135deg,#f0c030,#fdf3d0);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;}
+.pgs-lbl{font-size:7px;color:#8aaccc;text-transform:uppercase;letter-spacing:1.5px;margin-top:3px;}
+.pgs-pips{display:flex;gap:5px;justify-content:center;margin-top:8px;}
+.pp{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;}
+.pp-on{background:linear-gradient(135deg,#7a4a0e,#d4a017);border:1px solid #d4a017;}
+.pp-off{background:rgba(240,232,208,.05);border:1px solid #1a3060;}
+.pg-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin:0 13px 8px;}
+.pgs-tile{background:#0a1828;border:1px solid #1a3060;border-radius:7px;padding:6px 4px;text-align:center;}
+.pgs-n{font-family:var(--display);font-size:13px;font-weight:700;background:linear-gradient(135deg,#f0c030,#fdf3d0);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.pgs-l{font-size:6px;color:#6a8aaa;text-transform:uppercase;letter-spacing:.5px;margin-top:2px;}
+.pg-radar-wrap{margin:0 13px 7px;background:#0a1828;border:1px solid #1a3060;border-radius:8px;padding:8px;display:flex;justify-content:center;}
+.pg-ach{margin:0 13px;background:#0a1828;border:1px solid #1a3060;border-radius:8px;padding:7px 9px;}
+.pga-lbl{font-size:7px;color:#6a8aaa;text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px;}
+.pga-row{display:flex;align-items:center;gap:7px;padding:4px 0;border-bottom:1px solid #0f2040;}
+.pga-row:last-child{border:none;}
+.pga-icon{font-size:12px;flex-shrink:0;}
+.pga-body h4{font-size:8px;color:#e8f0fc;font-weight:500;}
+.pga-body p{font-size:7px;color:#7a9ac0;margin-top:1px;}
+.pga-date{font-size:7px;color:#b8860b;margin-left:auto;white-space:nowrap;}
+
+/* ── SCREEN 4: PLANS ── */
+.pl-header{padding:30px 13px 10px;border-bottom:1px solid #0f2040;}
+.pl-ht{font-size:12px;font-weight:500;color:#fff;}
+.pl-hs{font-size:7px;color:#4a6090;margin-top:2px;letter-spacing:.5px;}
+.pl-card{margin:8px 13px;background:#0a1828;border:1px solid #1a3060;border-radius:9px;padding:10px 11px;position:relative;overflow:hidden;}
+.pl-card.pop{border-color:rgba(240,192,48,.5);background:linear-gradient(145deg,#0f2040,#0a1828);}
+.pl-card.pop::before{content:'POPULAR';position:absolute;top:8px;right:9px;font-size:6px;letter-spacing:1.5px;color:#f0c030;font-weight:700;}
+.plc-name{font-size:10px;font-weight:500;color:#fff;font-family:var(--display);}
+.plc-price{font-family:var(--display);font-size:20px;font-weight:700;background:linear-gradient(135deg,#f0c030,#fdf3d0);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;margin:4px 0 3px;}
+.plc-price span{font-size:8px;color:#8aaccc;font-family:var(--mono);}
+.plc-desc{font-size:8px;color:#8aaccc;margin-bottom:6px;line-height:1.5;}
+.plc-feats{display:flex;flex-direction:column;gap:3px;}
+.plc-feat{display:flex;align-items:center;gap:5px;font-size:8px;color:#a0b8d0;}
+.plc-dot{width:4px;height:4px;border-radius:50%;background:#d4a017;flex-shrink:0;}
+.pl-btn{height:24px;background:linear-gradient(135deg,#b8860b,#d4a017);border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:7px;color:#0a1a3a;font-weight:500;margin:8px 0 0;letter-spacing:.5px;}
+.pl-card.ghost .pl-btn{background:transparent;border:1px solid rgba(240,192,48,.35);color:#f0c030;}
+
+/* AUDIENCE */
+.audience-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:32px;}
+@media(max-width:900px){.audience-row{grid-template-columns:1fr 1fr;}}
+.aud-card{background:var(--navy);border:1px solid var(--navy3);border-radius:16px;padding:22px 18px;text-align:center;position:relative;overflow:hidden;transition:all .3s;}
+.aud-card:hover{border-color:var(--gold);transform:translateY(-3px);}
+.aud-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;border-radius:14px 14px 0 0;}
+.aud-icon{font-size:28px;margin-bottom:10px;}
+.aud-name{font-family:var(--display);font-size:13px;font-weight:700;color:#fff;margin-bottom:5px;letter-spacing:-1px;}
+.aud-who{font-size:10px;color:#8aaccc;line-height:1.6;margin-bottom:8px;}
+.aud-badge{font-size:9px;color:var(--gold3);}
+
+/* PRICING TABLE */
+.price-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;background:var(--gold);border-radius:16px;overflow:hidden;margin-bottom:80px;border:2px solid var(--gold);}
+@media(max-width:900px){.price-strip{grid-template-columns:1fr 1fr;}}
+@media(max-width:500px){.price-strip{grid-template-columns:1fr;}}
+.ps-col{background:var(--navy);padding:24px 18px;}
+.ps-col.pop{background:var(--navy2);}
+.ps-head{font-family:var(--display);font-size:12px;font-weight:700;letter-spacing:-1px;color:var(--gold3);margin-bottom:8px;}
+.ps-price{font-family:var(--display);font-size:22px;font-weight:900;color:#fff;margin-bottom:4px;letter-spacing:-1px;}
+.ps-price span{font-size:10px;color:#8aaccc;font-family:var(--mono);}
+.ps-tag{font-size:9px;color:#8aaccc;letter-spacing:.5px;margin-bottom:16px;}
+.ps-row{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--navy3);font-size:10px;}
+.ps-row:last-child{border:none;}
+.ps-k{color:#8aaccc;}
+.ps-v{color:#c8d8f0;text-align:right;}
+
+/* COMPARE */
+.compare-strip{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px;background:var(--gold);border-radius:16px;overflow:hidden;margin-bottom:80px;border:2px solid var(--gold);}
+@media(max-width:600px){.compare-strip{grid-template-columns:1fr;}}
+.cs-col{background:var(--navy);padding:22px 20px;}
+.cs-head{font-size:9px;letter-spacing:2px;text-transform:uppercase;margin-bottom:14px;font-weight:500;}
+.cs-row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--navy3);font-size:11px;}
+.cs-row:last-child{border:none;}
+.cs-key{color:#8aaccc;} .cs-val{color:#c8d8f0;text-align:right;}
+
+/* INFO BANNER */
+.info-banner{background:var(--navy);border:1.5px solid var(--gold);border-radius:12px;padding:16px 22px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:48px;}
+.ib-led{width:8px;height:8px;border-radius:50%;background:var(--gold3);box-shadow:0 0 8px var(--gold3);flex-shrink:0;animation:lp 2s ease-in-out infinite;}
+.ib-text{font-size:12px;color:#c8d8f0;flex:1;line-height:1.7;}
+
+/* TAGLINE */
+.tagline-section{text-align:center;padding:60px 0 80px;border-top:3px solid var(--gold);}
+.tagline{font-family:var(--display);font-size:clamp(28px,5vw,64px);font-weight:900;letter-spacing:-2px;color:var(--navy);}
+.tagline span{color:var(--gold);}
+.tagline-sub{font-size:11px;color:var(--muted);letter-spacing:3px;margin-top:14px;text-transform:uppercase;}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes lp{0%,100%{opacity:1}50%{opacity:.2}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes cscan{0%,100%{width:15%}60%{width:85%}}
+.feature-card,.phone-wrap,.aud-card{animation:fadeUp .5s ease both;}
+
+/* WAVEFORM */
+.wf-inner{position:absolute;inset:0;padding:0;}
+canvas.wf-cv{position:absolute;bottom:6px;left:0;right:0;height:48px;}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- HERO ─────────────────────────────────────── -->
+<div class="hero">
+  <div class="hero-eyebrow">Product Showcase · 2026</div>
+  <div class="hero-title">Spark<em>2</em>Speak</div>
+  <div class="hero-sub">Igniting Voices · Building Leaders</div>
+  <p class="hero-tagline">"What if I told you knowledge gives ideas, but your voice gives them power?"</p>
+  <div class="hero-pills">
+    <div class="pill">AI Speech Engine</div>
+    <div class="pill">Every age</div>
+    <div class="pill">Free to $45/month</div>
+    <div class="pill">6 vocal metrics</div>
+  </div>
+</div>
+
+<!-- PROBLEM + SOLUTION ──────────────────────── -->
+<div class="sec-header">
+  <div class="sec-tag">The Problem</div>
+  <div class="sec-title">Ideas exist.<br>Voices don't.</div>
+  <div class="sec-line"></div>
+</div>
+
+<div class="two-col">
+  <div class="feature-card" style="animation-delay:.1s">
+    <span class="fc-tag" style="color:#e07070;">The gap</span>
+    <div class="fc-title">Millions stay silent.<br>Not by choice.</div>
+    <div class="fc-desc">In classrooms, interviews, and workplaces, talented people miss life-changing opportunities — not because they lack ideas, but because they were never trained to express them with confidence.</div>
+    <div class="prob-grid">
+      <div class="prob-item"><div class="prob-icon">😶</div><div class="prob-h">Silent Students</div><div class="prob-p">Brilliant minds that never speak up in class</div></div>
+      <div class="prob-item"><div class="prob-icon">💼</div><div class="prob-h">Lost Careers</div><div class="prob-p">Jobs and promotions lost to poor expression</div></div>
+      <div class="prob-item"><div class="prob-icon">🌍</div><div class="prob-h">Global Scale</div><div class="prob-p">No structured training exists at mass scale</div></div>
+      <div class="prob-item"><div class="prob-icon">📚</div><div class="prob-h">Untrained Skill</div><div class="prob-p">Communication is taught nowhere, yet needed everywhere</div></div>
+    </div>
+  </div>
+  <div class="feature-card" style="animation-delay:.2s">
+    <span class="fc-tag" style="color:var(--gold3);">The solution</span>
+    <div class="fc-title">Spark2Speak<br>platform.</div>
+    <div class="fc-desc">A communication skill platform that combines a practice app with real-world speaking programmes to build confidence step by step — powered by the world's first AI Speech Modulation Engine.</div>
+    <div class="prob-grid">
+      <div class="prob-item"><div class="prob-icon">⚡</div><div class="prob-h">AI Engine</div><div class="prob-p">Scores 6 vocal dimensions after every session</div></div>
+      <div class="prob-item"><div class="prob-icon">📈</div><div class="prob-h">Instant Feedback</div><div class="prob-p">Personalised tips on exactly what to improve</div></div>
+      <div class="prob-item"><div class="prob-icon">🎯</div><div class="prob-h">Daily Practice</div><div class="prob-p">Curated prompts to build confidence daily</div></div>
+      <div class="prob-item"><div class="prob-icon">🏫</div><div class="prob-h">School Partners</div><div class="prob-p">Grow through school &amp; community programmes</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- AI ENGINE ────────────────────────────────── -->
+<div class="sec-header">
+  <div class="sec-tag">Technology</div>
+  <div class="sec-title">AI Speech<br>Modulation Engine.</div>
+  <div class="sec-line"></div>
+</div>
+
+<div class="engine-outer" style="animation-delay:.15s">
+  <div class="engine-grid">
+    <div class="engine-left">
+      <span class="fc-tag" style="color:var(--gold3);">What makes us different</span>
+      <div class="fc-title" style="color:#fff;">The engine listens<br>to every word.</div>
+      <div class="fc-desc">Our AI analyses your spoken response across 6 critical vocal dimensions simultaneously — telling you exactly where to improve after every single session. <span style="color:var(--gold3);">Instant. Personalised. Powerful.</span></div>
+      <div class="eng-list">
+        <div class="eng-item"><div class="eng-dot" style="background:var(--gold3)"></div><div class="eng-body"><h4>Pace — Are you rushing or dragging?</h4><p>Optimal speaking rate for clarity and authority</p></div></div>
+        <div class="eng-item"><div class="eng-dot" style="background:var(--tl)"></div><div class="eng-body"><h4>Pitch — Is your voice engaging?</h4><p>Vocal variety that holds attention and signals confidence</p></div></div>
+        <div class="eng-item"><div class="eng-dot" style="background:#6C8EF5"></div><div class="eng-body"><h4>Pauses — Using silence powerfully</h4><p>Strategic pauses that emphasise key points</p></div></div>
+        <div class="eng-item"><div class="eng-dot" style="background:var(--green)"></div><div class="eng-body"><h4>Fillers — Detecting "um", "like", "you know"</h4><p>Count and eliminate filler words in real time</p></div></div>
+        <div class="eng-item"><div class="eng-dot" style="background:var(--purple)"></div><div class="eng-body"><h4>Tone — Warmth, authority, conviction</h4><p>Emotional resonance that connects with your audience</p></div></div>
+        <div class="eng-item"><div class="eng-dot" style="background:var(--gold2)"></div><div class="eng-body"><h4>Confidence — Your overall vocal presence</h4><p>The composite score across all five dimensions</p></div></div>
+      </div>
+    </div>
+    <div class="engine-vis">
+      <!-- Animated waveform -->
+      <div class="wave-box">
+        <div class="wb-dot"></div>
+        <div class="wb-label" style="left:16px">● Live Analysis</div>
+        <canvas id="waveCanvas" style="position:absolute;bottom:4px;left:0;right:0;width:100%;height:52px;"></canvas>
+      </div>
+      <!-- 6 metric tiles -->
+      <div class="metrics-grid">
+        <div class="m-cell"><div class="m-val" style="color:var(--gold3)" id="mv-pace">0</div><div class="m-lbl">Pace</div><div class="m-bar"><div class="m-fill" id="mf-pace" style="width:0%;background:linear-gradient(90deg,#b8860b,#f0c030)"></div></div><div class="m-cell" style="display:none"></div></div>
+        <div class="m-cell"><div class="m-val" style="color:var(--tl)" id="mv-pitch">0</div><div class="m-lbl">Pitch</div><div class="m-bar"><div class="m-fill" id="mf-pitch" style="width:0%;background:linear-gradient(90deg,#4ECDC4,#A8EAE4)"></div></div></div>
+        <div class="m-cell"><div class="m-val" style="color:#6C8EF5" id="mv-pauses">0</div><div class="m-lbl">Pauses</div><div class="m-bar"><div class="m-fill" id="mf-pauses" style="width:0%;background:linear-gradient(90deg,#6C8EF5,#B0C4FF)"></div></div></div>
+        <div class="m-cell"><div class="m-val" style="color:var(--green)" id="mv-fillers">0</div><div class="m-lbl">Fillers</div><div class="m-bar"><div class="m-fill" id="mf-fillers" style="width:0%;background:linear-gradient(90deg,#4caf84,#80e0b0)"></div></div></div>
+        <div class="m-cell"><div class="m-val" style="color:var(--purple)" id="mv-tone">0</div><div class="m-lbl">Tone</div><div class="m-bar"><div class="m-fill" id="mf-tone" style="width:0%;background:linear-gradient(90deg,#B87AE0,#DEB0FF)"></div></div></div>
+        <div class="m-cell"><div class="m-val" id="mv-conf" style="background:linear-gradient(135deg,var(--gold3),#fdf3d0);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">0</div><div class="m-lbl">Confidence</div><div class="m-bar"><div class="m-fill" id="mf-conf" style="width:0%;background:linear-gradient(90deg,#d4a017,#f0c030)"></div></div></div>
+      </div>
+      <div style="text-align:center;font-size:10px;color:var(--muted);margin-top:4px;letter-spacing:.5px">Scores update after every practice session</div>
+    </div>
+  </div>
+</div>
+
+<!-- APP SCREENS ──────────────────────────────── -->
+<div class="sec-header">
+  <div class="sec-tag">The App</div>
+  <div class="sec-title">Four screens.<br>One voice.</div>
+  <div class="sec-line"></div>
+</div>
+
+<div style="text-align:center;font-size:11px;color:var(--muted);margin-bottom:36px;max-width:560px;margin-left:auto;margin-right:auto;line-height:1.8;">Every screen is built around a single mission: turn silent thinkers into confident speakers — one session at a time.</div>
+
+<div class="app-phones">
+
+  <!-- PHONE 1 — HOME -->
+  <div class="phone-wrap" style="animation-delay:.1s">
+    <div class="phone-label">Home dashboard</div>
+    <div class="phone">
+      <div class="phone-notch"></div>
+      <div class="phone-screen">
+        <div class="app-scr">
+          <div class="h-header">
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <div>
+                <div class="h-wordmark">Spark2Speak</div>
+                <div class="h-sub">Igniting Voices</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:5px">
+                <div style="background:rgba(240,192,48,.1);border:1px solid rgba(240,192,48,.25);border-radius:7px;padding:3px 7px;font-size:8px;font-weight:500;color:#f0c030;">🔥 7</div>
+                <div style="width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#162e58,#7a4a0e);border:1.5px solid #d4a017;display:flex;align-items:center;justify-content:center;font-size:11px;color:#fdf3d0;font-weight:500">M</div>
+              </div>
+            </div>
+          </div>
+          <div class="h-stats">
+            <div class="hs-tile"><div class="hs-n">24</div><div class="hs-l">Sessions</div></div>
+            <div class="hs-tile"><div class="hs-n">82%</div><div class="hs-l">Avg Score</div></div>
+            <div class="hs-tile"><div class="hs-n">3</div><div class="hs-l">Badges</div></div>
+          </div>
+          <div class="h-challenge">
+            <div class="hc-eye">✦ Daily Challenge</div>
+            <div class="hc-q">Introduce yourself to a stranger in 60 seconds</div>
+            <div class="hc-btn">Begin Practice →</div>
+          </div>
+          <div class="h-engine-mini">
+            <div class="hem-lbl">Last session scores</div>
+            <div class="hem-grid">
+              <div class="hem-c"><div class="hem-v" style="color:#f0c030">87</div><div class="hem-l">Pace</div><div class="hem-b"><div class="hem-f" style="width:87%;background:linear-gradient(90deg,#b8860b,#f0c030)"></div></div></div>
+              <div class="hem-c"><div class="hem-v" style="color:#4ECDC4">74</div><div class="hem-l">Pitch</div><div class="hem-b"><div class="hem-f" style="width:74%;background:linear-gradient(90deg,#4ECDC4,#a8eae4)"></div></div></div>
+              <div class="hem-c"><div class="hem-v" style="color:#6C8EF5">68</div><div class="hem-l">Pauses</div><div class="hem-b"><div class="hem-f" style="width:68%;background:linear-gradient(90deg,#6C8EF5,#b0c4ff)"></div></div></div>
+              <div class="hem-c"><div class="hem-v" style="color:#4caf84">92</div><div class="hem-l">Fillers</div><div class="hem-b"><div class="hem-f" style="width:92%;background:linear-gradient(90deg,#4caf84,#80e0b0)"></div></div></div>
+              <div class="hem-c"><div class="hem-v" style="color:#B87AE0">79</div><div class="hem-l">Tone</div><div class="hem-b"><div class="hem-f" style="width:79%;background:linear-gradient(90deg,#B87AE0,#deb0ff)"></div></div></div>
+              <div class="hem-c"><div class="hem-v" style="background:linear-gradient(135deg,#f0c030,#fdf3d0);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">83</div><div class="hem-l">Conf.</div><div class="hem-b"><div class="hem-f" style="width:83%;background:linear-gradient(90deg,#d4a017,#f0c030)"></div></div></div>
+            </div>
+          </div>
+          <div class="h-mod">
+            <div class="hm-lbl">Modules</div>
+            <div class="hm-row"><div class="hm-icon" style="background:rgba(240,192,48,.08)">🎤</div><div class="hm-info"><div class="hm-name">Speaking Confidence</div><div class="hm-pb"><div class="hm-pf" style="width:65%"></div></div></div><span class="hm-badge">65%</span></div>
+            <div class="hm-row"><div class="hm-icon" style="background:rgba(18,43,84,.5)">🧠</div><div class="hm-info"><div class="hm-name">Logical Thinking</div><div class="hm-pb"><div class="hm-pf" style="width:30%"></div></div></div><span class="hm-badge" style="background:rgba(240,192,48,.07)">Free</span></div>
+            <div class="hm-row"><div class="hm-icon" style="background:rgba(240,192,48,.08)">👑</div><div class="hm-info"><div class="hm-name">Leadership Comms</div><div class="hm-pb"><div class="hm-pf" style="width:10%"></div></div></div><span class="hm-badge" style="color:#fdf3d0">Pro</span></div>
+          </div>
+        </div>
+        <div class="p-bar">
+          <div class="pbi on"><div class="pbi-icon"></div><div class="pbi-lbl" style="color:#f0c030">Home</div></div>
+          <div class="pbi"><div class="pbi-icon"></div><div class="pbi-lbl">Practice</div></div>
+          <div class="pbi"><div class="pbi-icon"></div><div class="pbi-lbl">Progress</div></div>
+          <div class="pbi"><div class="pbi-icon"></div><div class="pbi-lbl">Plans</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHONE 2 — PRACTICE -->
+  <div class="phone-wrap" style="animation-delay:.2s">
+    <div class="phone-label">Practice + AI Engine</div>
+    <div class="phone">
+      <div class="phone-notch"></div>
+      <div class="phone-screen">
+        <div class="app-scr">
+          <div class="pr-header">
+            <div class="pr-ht">Practice Room</div>
+            <div class="pr-hs">AI Speech Modulation Engine</div>
+          </div>
+          <div class="pr-chips">
+            <div class="pr-chip">💭 Dreams</div>
+            <div class="pr-chip">👑 Leaders</div>
+            <div class="pr-chip">🚀 Pitch</div>
+            <div class="pr-chip">📚 Books</div>
+          </div>
+          <div class="pr-prompt">
+            <div class="pr-eye">✦ Speaking Prompt</div>
+            <div class="pr-q">Introduce yourself to a stranger in 60 seconds — share your name, one passion, and a goal.</div>
+            <div class="pr-meta">
+              <div class="pr-lvl">BEGINNER</div>
+              <div class="pr-timer">60</div>
+            </div>
+          </div>
+          <div class="pr-ta">
+            <div class="pr-ta-ph">Type your response as if speaking out loud… your voice matters. ✦</div>
+          </div>
+          <div class="pr-btn-row">
+            <div class="pr-btn-g">↻ New</div>
+            <div class="pr-btn-p">✦ Analyse My Speech</div>
+          </div>
+          <!-- Engine scores after feedback -->
+          <div class="pr-engine">
+            <div class="pre-head">✦ Engine Results</div>
+            <div class="pre-grid">
+              <div class="pre-c"><div class="pre-v" style="color:#f0c030">8/10</div><div class="pre-l">Pace</div><div class="pre-b"><div class="pre-f" style="width:80%;background:linear-gradient(90deg,#b8860b,#f0c030)"></div></div></div>
+              <div class="pre-c"><div class="pre-v" style="color:#4ECDC4">7/10</div><div class="pre-l">Pitch</div><div class="pre-b"><div class="pre-f" style="width:70%;background:linear-gradient(90deg,#4ECDC4,#a8eae4)"></div></div></div>
+              <div class="pre-c"><div class="pre-v" style="color:#6C8EF5">7/10</div><div class="pre-l">Pauses</div><div class="pre-b"><div class="pre-f" style="width:70%;background:linear-gradient(90deg,#6C8EF5,#b0c4ff)"></div></div></div>
+              <div class="pre-c"><div class="pre-v" style="color:#4caf84">9/10</div><div class="pre-l">Fillers</div><div class="pre-b"><div class="pre-f" style="width:90%;background:linear-gradient(90deg,#4caf84,#80e0b0)"></div></div></div>
+              <div class="pre-c"><div class="pre-v" style="color:#B87AE0">8/10</div><div class="pre-l">Tone</div><div class="pre-b"><div class="pre-f" style="width:80%;background:linear-gradient(90deg,#B87AE0,#deb0ff)"></div></div></div>
+              <div class="pre-c"><div class="pre-v" style="background:linear-gradient(135deg,#f0c030,#fdf3d0);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">8/10</div><div class="pre-l">Conf.</div><div class="pre-b"><div class="pre-f" style="width:80%;background:linear-gradient(90deg,#d4a017,#f0c030)"></div></div></div>
+            </div>
+          </div>
+          <div class="pr-tip">
+            <div class="prt-lbl">✦ Power Tip</div>
+            <div class="prt-txt">Try a 2-second pause before your strongest point — it signals to your audience that something important is coming.</div>
+          </div>
+        </div>
+        <div class="p-bar">
+          <div class="pbi"><div class="pbi-icon"></div><div class="pbi-lbl">Home</div></div>
+          <div class="pbi on"><div class="pbi-icon"></div><div class="pbi-lbl" style="color:#f0c030">Practice</div></div>
+          <div class="pbi"><div class="pbi-icon"></div><div class="pbi-lbl">Progress</div></div>
+          <div class="pbi"><div class="pbi-icon"></div><div class="pbi-lbl">Plans</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHONE 3 — PROGRESS -->
+  <div class="phone-wrap" style="animation-delay:.3s">
+    <div class="phone-label">Progress tracker</div>
+    <div class="phone">
+      <div class="phone-notch"></div>
+      <div class="phone-screen">
+        <div class="app-scr">
+          <div class="pg-header">
+            <div class="pg-ht">Your Progress</div>
+            <div class="pg-hs">Speaking journey overview</div>
+          </div>
+          <div class="pg-streak">
+            <div class="pgs-fire">🔥</div>
+            <div class="pgs-num">7</div>
+            <div class="pgs-lbl">Day Streak</div>
+            <div class="pgs-pips">
+              <div class="pp pp-on">🔥</div><div class="pp pp-on">🔥</div><div class="pp pp-on">🔥</div><div class="pp pp-on">🔥</div><div class="pp pp-on">🔥</div><div class="pp pp-on">🔥</div><div class="pp pp-on">🔥</div>
+            </div>
+          </div>
+          <div class="pg-stats">
+            <div class="pgs-tile"><div class="pgs-n">24</div><div class="pgs-l">Sessions</div></div>
+            <div class="pgs-tile"><div class="pgs-n">82%</div><div class="pgs-l">Avg Score</div></div>
+            <div class="pgs-tile"><div class="pgs-n">480</div><div class="pgs-l">XP Points</div></div>
+          </div>
+          <div class="pg-radar-wrap">
+            <canvas id="radarMini" width="160" height="120"></canvas>
+          </div>
+          <div class="pg-ach">
+            <div class="pga-lbl">Achievements</div>
+            <div class="pga-row"><div class="pga-icon">🏆</div><div class="pga-body"><h4>First Spark</h4><p>Completed first session</p></div><div class="pga-date">Mar 10</div></div>
+            <div class="pga-row"><div class="pga-icon">🔥</div><div class="pga-body"><h4>7-Day Blazer</h4><p>7 consecutive days</p></div><div class="pga-date">Mar 15</div></div>
+            <div class="pga-row"><div class="pga-icon">⭐</div><div class="pga-body"><h4>Confidence Builder</h4><p>Scored 90%+ confidence</p></div><div class="pga-date">Mar 12</div></div>
+            <div class="pga-row" style="opacity:.28"><div class="pga-icon">👑</div><div class="pga-body"><h4>Leader in Training</h4><p>Complete all modules</p></div><div class="pga-date" style="color:#4a6090">Locked</div></div>
+          </div>
+        </div>
+        <div class="p-bar">
+          <div class="pbi"><div class="pbi-icon"></div><div class="pbi-lbl">Home</div></div>
+          <div class="pbi"><div class="pbi-icon"></div><div class="pbi-lbl">Practice</div></div>
+          <div class="pbi on"><div class="pbi-icon"></div><div class="pbi-lbl" style="color:#f0c030">Progress</div></div>
+          <div class="pbi"><div class="pbi-icon"></div><div class="pbi-lbl">Plans</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHONE 4 — PLANS -->
+  <div class="phone-wrap" style="animation-delay:.4s">
+    <div class="phone-label">Plans &amp; pricing</div>
+    <div class="phone">
+      <div class="phone-notch"></div>
+      <div class="phone-screen">
+        <div class="app-scr">
+          <div class="pl-header">
+            <div class="pl-ht">Plans &amp; Pricing</div>
+            <div class="pl-hs">Affordable for every learner</div>
+          </div>
+          <div class="pl-card ghost" style="margin-top:8px">
+            <div class="plc-name">Starter</div>
+            <div class="plc-price">Free<span></span></div>
+            <div class="plc-desc">Core AI practice included</div>
+            <div class="plc-feats">
+              <div class="plc-feat"><div class="plc-dot" style="background:#4a6090"></div>Daily prompts</div>
+              <div class="plc-feat"><div class="plc-dot" style="background:#4a6090"></div>Basic AI scoring</div>
+            </div>
+            <div class="pl-btn" style="background:transparent;border:1px solid rgba(240,192,48,.3);color:#f0c030">Get Started Free</div>
+          </div>
+          <div class="pl-card ghost">
+            <div class="plc-name">Growth</div>
+            <div class="plc-price">$5<span>/mo</span></div>
+            <div class="plc-desc">Full engine + clubs</div>
+            <div class="plc-feats">
+              <div class="plc-feat"><div class="plc-dot"></div>All 6 engine metrics</div>
+              <div class="plc-feat"><div class="plc-dot"></div>Speaking clubs access</div>
+            </div>
+            <div class="pl-btn" style="background:transparent;border:1px solid rgba(240,192,48,.3);color:#f0c030">Choose Growth</div>
+          </div>
+          <div class="pl-card pop">
+            <div class="plc-name">Pro</div>
+            <div class="plc-price">$15<span>/mo</span></div>
+            <div class="plc-desc">Complete platform</div>
+            <div class="plc-feats">
+              <div class="plc-feat"><div class="plc-dot"></div>Premium mentorship</div>
+              <div class="plc-feat"><div class="plc-dot"></div>Leadership modules</div>
+              <div class="plc-feat"><div class="plc-dot"></div>Excellence certificate</div>
+            </div>
+            <div class="pl-btn">Choose Pro →</div>
+          </div>
+          <div class="pl-card ghost">
+            <div class="plc-name">School Partner</div>
+            <div class="plc-price">$250<span>/mo</span></div>
+            <div class="plc-desc">100 students · full access</div>
+            <div class="plc-feats">
+              <div class="plc-feat"><div class="plc-dot" style="background:#fdf3d0"></div>School dashboard</div>
+              <div class="plc-feat"><div class="plc-dot" style="background:#fdf3d0"></div>Bulk reporting</div>
+            </div>
+            <div class="pl-btn" style="background:transparent;border:1px solid rgba(240,192,48,.3);color:#f0c030">Contact Team</div>
+          </div>
+        </div>
+        <div class="p-bar">
+          <div class="pbi"><div class="pbi-icon"></div><div class="pbi-lbl">Home</div></div>
+          <div class="pbi"><div class="pbi-icon"></div><div class="pbi-lbl">Practice</div></div>
+          <div class="pbi"><div class="pbi-icon"></div><div class="pbi-lbl">Progress</div></div>
+          <div class="pbi on"><div class="pbi-icon"></div><div class="pbi-lbl" style="color:#f0c030">Plans</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="info-banner">
+  <div class="ib-led"></div>
+  <div class="ib-text">The AI Speech Modulation Engine analyses <span style="color:var(--gold3)">6 vocal dimensions</span> after every session — pace, pitch, pauses, fillers, tone, and confidence — giving instant, personalised feedback to every user, everywhere.</div>
+</div>
+
+<!-- AUDIENCE ─────────────────────────────────── -->
+<div class="sec-header">
+  <div class="sec-tag">Who it's for</div>
+  <div class="sec-title">From age 8<br>to age 80.</div>
+  <div class="sec-line"></div>
+</div>
+
+<div class="audience-row">
+  <div class="aud-card" style="animation-delay:.1s">
+    <div class="aud-card::before" style="background:linear-gradient(90deg,#c04080,#e060a0)"></div>
+    <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#c04080,#e060a0);border-radius:14px 14px 0 0"></div>
+    <div class="aud-icon">👧</div>
+    <div class="aud-name">Students</div>
+    <div class="aud-who">Ages 8–15<br>Build early confidence<br>School clubs + app</div>
+    <div class="aud-badge">Free → $5/mo</div>
+  </div>
+  <div class="aud-card" style="animation-delay:.2s">
+    <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold3));border-radius:14px 14px 0 0"></div>
+    <div class="aud-icon">🎓</div>
+    <div class="aud-name">Teens</div>
+    <div class="aud-who">Ages 16–19<br>Debate, interviews<br>Leadership training</div>
+    <div class="aud-badge">$5 → $15/mo</div>
+  </div>
+  <div class="aud-card" style="animation-delay:.3s">
+    <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#2060c0,#4a90d9);border-radius:14px 14px 0 0"></div>
+    <div class="aud-icon">💼</div>
+    <div class="aud-name">Professionals</div>
+    <div class="aud-who">Working adults<br>Presentations, pitches<br>Career advancement</div>
+    <div class="aud-badge">$15 → $45/mo</div>
+  </div>
+  <div class="aud-card" style="animation-delay:.4s">
+    <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#803000,#c05010);border-radius:14px 14px 0 0"></div>
+    <div class="aud-icon">🏫</div>
+    <div class="aud-name">Schools</div>
+    <div class="aud-who">Institutions<br>100 students<br>Dashboard + reports</div>
+    <div class="aud-badge">$250/mo · Partner</div>
+  </div>
+</div>
+
+<!-- PRICING TABLE ────────────────────────────── -->
+<div class="sec-header">
+  <div class="sec-tag">Pricing</div>
+  <div class="sec-title">Affordable<br>for everyone.</div>
+  <div class="sec-line"></div>
+</div>
+
+<div class="price-strip">
+  <div class="ps-col">
+    <div class="ps-head">Starter</div>
+    <div class="ps-price">Free<span></span></div>
+    <div class="ps-tag">Always free</div>
+    <div class="ps-row"><div class="ps-k">AI scoring</div><div class="ps-v">3 metrics</div></div>
+    <div class="ps-row"><div class="ps-k">Prompts</div><div class="ps-v">Daily</div></div>
+    <div class="ps-row"><div class="ps-k">History</div><div class="ps-v">7 days</div></div>
+    <div class="ps-row"><div class="ps-k">Clubs</div><div class="ps-v" style="color:#4a6090">No</div></div>
+    <div class="ps-row"><div class="ps-k">Mentorship</div><div class="ps-v" style="color:#4a6090">No</div></div>
+  </div>
+  <div class="ps-col">
+    <div class="ps-head">Growth</div>
+    <div class="ps-price">$5<span>/month</span></div>
+    <div class="ps-tag">For motivated learners</div>
+    <div class="ps-row"><div class="ps-k">AI scoring</div><div class="ps-v">6 metrics</div></div>
+    <div class="ps-row"><div class="ps-k">Prompts</div><div class="ps-v">Unlimited</div></div>
+    <div class="ps-row"><div class="ps-k">History</div><div class="ps-v">Full</div></div>
+    <div class="ps-row"><div class="ps-k">Clubs</div><div class="ps-v" style="color:var(--gold3)">Yes</div></div>
+    <div class="ps-row"><div class="ps-k">Mentorship</div><div class="ps-v" style="color:#4a6090">No</div></div>
+  </div>
+  <div class="ps-col pop">
+    <div class="ps-head">Pro ★</div>
+    <div class="ps-price">$15<span>/month</span></div>
+    <div class="ps-tag">Most popular</div>
+    <div class="ps-row"><div class="ps-k">AI scoring</div><div class="ps-v">6 metrics</div></div>
+    <div class="ps-row"><div class="ps-k">Prompts</div><div class="ps-v">Unlimited</div></div>
+    <div class="ps-row"><div class="ps-k">History</div><div class="ps-v">Full</div></div>
+    <div class="ps-row"><div class="ps-k">Clubs</div><div class="ps-v" style="color:var(--gold3)">Yes</div></div>
+    <div class="ps-row"><div class="ps-k">Mentorship</div><div class="ps-v" style="color:var(--gold3)">Monthly</div></div>
+  </div>
+  <div class="ps-col">
+    <div class="ps-head">Elite</div>
+    <div class="ps-price">$45<span>/month</span></div>
+    <div class="ps-tag">1-on-1 coaching</div>
+    <div class="ps-row"><div class="ps-k">AI scoring</div><div class="ps-v">6 metrics</div></div>
+    <div class="ps-row"><div class="ps-k">Prompts</div><div class="ps-v">Unlimited</div></div>
+    <div class="ps-row"><div class="ps-k">History</div><div class="ps-v">Full</div></div>
+    <div class="ps-row"><div class="ps-k">Clubs</div><div class="ps-v" style="color:var(--gold3)">Yes</div></div>
+    <div class="ps-row"><div class="ps-k">Mentorship</div><div class="ps-v" style="color:var(--gold3)">Weekly 1-on-1</div></div>
+  </div>
+  <div class="ps-col">
+    <div class="ps-head">School</div>
+    <div class="ps-price">$250<span>/month</span></div>
+    <div class="ps-tag">100 students</div>
+    <div class="ps-row"><div class="ps-k">Students</div><div class="ps-v">100 seats</div></div>
+    <div class="ps-row"><div class="ps-k">Dashboard</div><div class="ps-v" style="color:var(--gold3)">Yes</div></div>
+    <div class="ps-row"><div class="ps-k">Reports</div><div class="ps-v" style="color:var(--gold3)">Bulk PDF</div></div>
+    <div class="ps-row"><div class="ps-k">Setup</div><div class="ps-v">Guided</div></div>
+    <div class="ps-row"><div class="ps-k">Contract</div><div class="ps-v">Annual</div></div>
+  </div>
+</div>
+
+<!-- TAGLINE ──────────────────────────────────── -->
+<div class="tagline-section">
+  <div class="tagline">"Know your <span>voice.</span><br>Lead the world."</div>
+  <div class="tagline-sub">Spark2Speak · Igniting Voices · Building Leaders · 2026</div>
+</div>
+
+</div><!-- /page -->
+
+<script>
+/* ── WAVEFORM ── */
+const wc = document.getElementById('waveCanvas');
+if(wc){
+  const ctx = wc.getContext('2d');
+  let t = 0;
+  function resize(){ wc.width = wc.offsetWidth * window.devicePixelRatio; wc.height = wc.offsetHeight * window.devicePixelRatio; ctx.scale(window.devicePixelRatio, window.devicePixelRatio); }
+  resize();
+  function drawWave(){
+    const W = wc.offsetWidth, H = wc.offsetHeight;
+    ctx.clearRect(0,0,W,H);
+    t += 0.045;
+    const layers = [
+      {amp:10,freq:.038,sp:1,col:'rgba(184,134,11,.55)',lw:1.5},
+      {amp:7,freq:.065,sp:1.5,col:'rgba(78,205,196,.4)',lw:1},
+      {amp:4,freq:.09,sp:.85,col:'rgba(108,142,245,.35)',lw:1},
+    ];
+    layers.forEach(l=>{
+      ctx.beginPath();
+      for(let x=0;x<W;x++){
+        const y = H/2 + Math.sin(x*l.freq + t*l.sp)*l.amp + Math.sin(x*.025+t*.25)*3.5;
+        x===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+      }
+      ctx.strokeStyle=l.col; ctx.lineWidth=l.lw; ctx.stroke();
+    });
+    requestAnimationFrame(drawWave);
+  }
+  drawWave();
+}
+
+/* ── ENGINE METRIC ANIMATION ── */
+const targets={pace:87,pitch:74,pauses:68,fillers:92,tone:79,conf:83};
+function animateEngine(){
+  Object.entries(targets).forEach(([key,target],i)=>{
+    const ve=document.getElementById('mv-'+key), mf=document.getElementById('mf-'+key);
+    if(!ve||!mf) return;
+    let v=0; mf.style.width='0%';
+    setTimeout(()=>{
+      const iv=setInterval(()=>{
+        v+=2; if(v>=target){v=target;clearInterval(iv);}
+        ve.textContent=v; mf.style.width=v+'%';
+      },14);
+    },300+i*110);
+  });
+}
+const engObs = new IntersectionObserver(en=>{if(en[0].isIntersecting)animateEngine();},{threshold:.25});
+const engEl = document.querySelector('.engine-outer');
+if(engEl) engObs.observe(engEl);
+
+/* ── MINI RADAR ── */
+function drawRadar(){
+  const rc = document.getElementById('radarMini'); if(!rc) return;
+  const ctx = rc.getContext('2d');
+  const W=160,H=120,cx=80,cy=60,R=48;
+  const labels=['Pace','Pitch','Pauses','Fillers','Tone','Conf'], vals=[87,74,68,92,79,83], n=labels.length;
+  ctx.clearRect(0,0,W,H);
+  for(let r=1;r<=4;r++){
+    ctx.beginPath();
+    for(let i=0;i<n;i++){const a=i*2*Math.PI/n-Math.PI/2,rd=R*r/4;i===0?ctx.moveTo(cx+rd*Math.cos(a),cy+rd*Math.sin(a)):ctx.lineTo(cx+rd*Math.cos(a),cy+rd*Math.sin(a));}
+    ctx.closePath(); ctx.strokeStyle=r===4?'rgba(240,192,48,.22)':'rgba(240,232,208,.05)'; ctx.lineWidth=r===4?1.5:1; ctx.stroke();
+  }
+  for(let i=0;i<n;i++){const a=i*2*Math.PI/n-Math.PI/2;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+R*Math.cos(a),cy+R*Math.sin(a));ctx.strokeStyle='rgba(240,232,208,.07)';ctx.lineWidth=1;ctx.stroke();}
+  ctx.beginPath();
+  for(let i=0;i<n;i++){const a=i*2*Math.PI/n-Math.PI/2,v=vals[i]/100;i===0?ctx.moveTo(cx+R*v*Math.cos(a),cy+R*v*Math.sin(a)):ctx.lineTo(cx+R*v*Math.cos(a),cy+R*v*Math.sin(a));}
+  ctx.closePath(); ctx.fillStyle='rgba(184,134,11,.14)'; ctx.fill(); ctx.strokeStyle='#c48a2e'; ctx.lineWidth=1.5; ctx.stroke();
+  for(let i=0;i<n;i++){
+    const a=i*2*Math.PI/n-Math.PI/2,v=vals[i]/100,x=cx+R*v*Math.cos(a),y=cy+R*v*Math.sin(a);
+    ctx.beginPath();ctx.arc(x,y,3,0,Math.PI*2);ctx.fillStyle='#d4a030';ctx.fill();
+    const lx=cx+(R+13)*Math.cos(a),ly=cy+(R+13)*Math.sin(a);
+    ctx.fillStyle='rgba(240,232,208,.45)';ctx.font='7px DM Mono';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(labels[i],lx,ly);
+  }
+}
+drawRadar();
+</script>
+</body>
+</html>
